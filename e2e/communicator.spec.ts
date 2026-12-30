@@ -66,3 +66,19 @@ test.describe('Communicator View - Scanning Journey', () => {
     await expect(page.locator('[role="status"]')).toContainText('Necesidades Básicas');
   });
 });
+
+test('keyboard users can configure an empty active board', async ({ page }) => {
+  await page.goto('board-editor');
+  await page.getByLabel('Nombre del nuevo tablero').fill('Vacío');
+  await page.getByRole('button', { name: 'Crear' }).click();
+  await page.getByRole('button', { name: 'Activar tablero Vacío' }).click();
+  await page.goto('');
+
+  const configure = page.getByRole('button', { name: 'Ir a configuración' });
+  await expect(configure).toBeVisible();
+  await page.keyboard.press('Tab'); // Settings gear
+  await page.keyboard.press('Tab');
+  await expect(configure).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/board-editor$/);
+});

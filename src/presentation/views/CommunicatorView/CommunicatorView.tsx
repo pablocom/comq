@@ -27,7 +27,7 @@ export function CommunicatorView() {
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
-      if (!vm.isReady) return;
+      if (!vm.isReady || vm.isEmpty) return;
 
       switch (e.key) {
         case 'Tab':
